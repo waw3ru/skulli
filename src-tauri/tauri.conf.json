@@ -1,0 +1,45 @@
+{
+  "$schema": "https://tauri.app/schema/v2",
+  "productName": "Skulli",
+  "version": "0.1.0",
+  "identifier": "com.skulli.app",
+  "build": {
+    "frontendDist": "../web/dist/web/browser",
+    "devPath": "http://localhost:4200",
+    "devCmd": "ng serve",
+    "beforeDevCommand": "npm install",
+    "beforeBuildCommand": "npm install && npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Skulli - School Management",
+        "width": 1366,
+        "height": 768,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: http: https: ws: wss:;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": "src-tauri/icons/icon.png",
+    "resources": [],
+    "externalBinary": [],
+    "copyright": "© Skulli",
+    "category": "Education",
+    "shortDesc": "School Management desktop app",
+    "longDesc": "Replaces the Excel/VBA school management system. Offline-first, SQLite, Tauri + Angular."
+  },
+  "plugins": {
+    "log": {
+      "level": "debug",
+      "maxSize": 2097152,
+      "rotation": 3
+    }
+  }
+}

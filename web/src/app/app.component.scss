@@ -1,0 +1,43 @@
+:host {
+  --plum: #6b2a4a;
+  --plum-dark: #4a1d34;
+  --copper: #e07a5f;
+  --copper-dark: #c95f3c;
+  --bg: #f7f3f4;
+  --surface: #ffffff;
+  --text: #2b1b2a;
+  --muted: #6b5b63;
+  height: 100vh;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+.shell-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 20px; background: var(--plum); color: #fff;
+}
+.brand { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; color: var(--copper); }
+.meta { display: flex; gap: 14px; align-items: center; font-size: 0.85rem; }
+.badge { border: 1px solid rgba(255,255,255,0.4); padding: 2px 10px; border-radius: 12px; background: rgba(255,255,255,0.1); }
+.role { font-weight: 700; }
+.role.admin { color: var(--copper); }
+.logout { background: transparent; border: 1px solid rgba(255,255,255,0.5); color: #fff; padding: 4px 14px; border-radius: 6px; cursor: pointer; }
+.logout:hover { background: rgba(255,255,255,0.15); }
+.shell { display: flex; height: calc(100vh - 52px); }
+.sidebar {
+  width: 260px; background: var(--plum-dark); color: #fff; display: flex; flex-direction: column;
+}
+.status { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.status .row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; gap: 10px; padding: 4px 0; }
+.status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--copper); display: inline-block; }
+.nav { padding: 12px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px;
+  color: #dccde0; text-decoration: none; font-size: 0.9rem; margin-bottom: 4px;
+}
+.nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.nav-item.active { background: var(--copper); color: #fff; font-weight: 700; }
+.icon { font-size: 1.2rem; width: 28px; text-align: center; }
+.content { flex: 1; overflow: auto; padding: 24px; background: var(--bg); }
