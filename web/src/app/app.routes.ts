@@ -7,7 +7,16 @@ import {LearnersComponent} from './features/learners/learners.component';
 import {ClassesComponent} from './features/classes/classes.component';
 import {TeachersComponent} from './features/teachers/teachers.component';
 import {CalendarComponent} from './features/calendar/calendar.component';
-import {NotImplementedComponent} from './shared/not-implemented/not-implemented.component';
+import {AttendanceComponent} from './features/attendance/attendance.component';
+import {TodayComponent} from './features/today/today.component';
+import {GradebookComponent} from './features/gradebook/gradebook.component';
+import {ReportCardsComponent} from './features/report-cards/report-cards.component';
+import {FeesReceiptsComponent} from './features/fees-receipts/fees-receipts.component';
+import {DashboardComponent} from './features/dashboard/dashboard.component';
+import {CommunicationsComponent} from './features/communications/communications.component';
+import {AuditLogComponent} from './features/audit-log/audit-log.component';
+import {BackupRestoreComponent} from './features/backup-restore/backup-restore.component';
+import {YearEndComponent} from './features/year-end/year-end.component';
 import {AuthService} from './core/services/auth.service';
 
 const authGuard: CanMatchFn = () => {
@@ -31,17 +40,20 @@ export const routes: Routes = [
     path: '',
     canMatch: [authGuard],
     children: [
-      { path: 'today', component: NotImplementedComponent, data: { title: 'Today' } },
-      { path: 'dashboard', component: NotImplementedComponent, data: { title: 'Dashboard' } },
+      { path: 'today', component: TodayComponent, data: { title: 'Today' } },
+      { path: 'dashboard', component: DashboardComponent, data: { title: 'Dashboard' } },
       { path: 'learners', component: LearnersComponent, data: { title: 'Learners' } },
       { path: 'classes', component: ClassesComponent, data: { title: 'Classes' } },
       { path: 'teachers', component: TeachersComponent, data: { title: 'Teachers' } },
-      { path: 'attendance', component: NotImplementedComponent, data: { title: 'Attendance' } },
-      { path: 'gradebook', component: NotImplementedComponent, data: { title: 'Gradebook' } },
-      { path: 'report-cards', component: NotImplementedComponent, data: { title: 'Report Cards' } },
-      { path: 'fees-receipts', component: NotImplementedComponent, data: { title: 'Fees & Receipts' } },
+      { path: 'attendance', component: AttendanceComponent, data: { title: 'Attendance' } },
+      { path: 'gradebook', component: GradebookComponent, data: { title: 'Gradebook' } },
+      { path: 'report-cards', component: ReportCardsComponent, data: { title: 'Report Cards' } },
+      { path: 'fees-receipts', component: FeesReceiptsComponent, data: { title: 'Fees & Receipts' } },
       { path: 'calendar', component: CalendarComponent, data: { title: 'Calendar' } },
-      { path: 'communications', component: NotImplementedComponent, data: { title: 'Communications' } },
+      { path: 'communications', component: CommunicationsComponent, data: { title: 'Communications' } },
+      { path: 'audit-log', component: AuditLogComponent, data: { title: 'Audit Log' } },
+      { path: 'backup-restore', component: BackupRestoreComponent, data: { title: 'Backup & Restore' } },
+      { path: 'year-end', component: YearEndComponent, data: { title: 'Year-End Wizard' } },
       { path: 'settings', component: SettingsComponent, data: { title: 'Settings' } },
       { path: 'import', component: ImportComponent, data: { title: 'Import' } },
     ],

@@ -48,6 +48,13 @@ fn seed_defaults(conn: &rusqlite::Connection) -> rusqlite::Result<()> {
             params![k, v],
         )?;
     }
+    // Default pay methods
+    for m in &["Cash", "Bank transfer", "Mobile money", "Card"] {
+        conn.execute(
+            "INSERT INTO pay_method(name) VALUES(?1) ON CONFLICT(name) DO NOTHING",
+            params![m],
+        )?;
+    }
     Ok(())
 }
 
@@ -80,6 +87,17 @@ fn main() {
             list_holidays, upsert_holiday,
             list_key_dates, upsert_key_date,
             upsert_term,
+            list_registers, list_attendance_marks, take_register, save_mark, school_day_info, today,
+            list_assessments, upsert_assessment, list_assessment_types, upsert_mark, list_marks,
+            list_grade_bands, upsert_grade_band, upsert_report_comment,
+            gradebook_grid, report_card_data, generate_report_card_pdf,
+            list_pay_methods, upsert_pay_method,
+            next_receipt_no, list_payments, record_payment, void_payment,
+            list_payment_plans, upsert_payment_plan,
+            fees_overview, fee_summary, receipts_today,
+            dashboard_overview,
+            list_email_templates, upsert_email_template, list_email_outbox, render_template, send_email,
+            list_audit_log, backup, restore, year_end_plan,
             import_workbook,
         ])
         .run(tauri::generate_context!())

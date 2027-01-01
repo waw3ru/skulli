@@ -27,6 +27,9 @@ export class AppComponent implements OnInit {
     { path: '/fees-receipts', label: 'Fees & Receipts', icon: '💳' },
     { path: '/calendar', label: 'Calendar', icon: '📅' },
     { path: '/communications', label: 'Communications', icon: '✉️' },
+    { path: '/audit-log', label: 'Audit Log', icon: '📜' },
+    { path: '/backup-restore', label: 'Backup & Restore', icon: '💾' },
+    { path: '/year-end', label: 'Year-End', icon: '🔄' },
     { path: '/settings', label: 'Settings', icon: '⚙️' },
     { path: '/import', label: 'Import', icon: '📥' },
   ];
