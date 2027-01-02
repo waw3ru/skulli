@@ -1,22 +1,21 @@
 [package]
 name = "skulli"
-version = "0.1.0"
-edition = "2021"
-description = "School Management desktop app (Tauri + Angular + SQLite)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
 
-[dependencies]
-tauri = { version = "2" }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-rusqlite = { version = "0.33", features = ["bundled", "chrono"] }
-argon2 = { version = "0.5", features = ["password-hash", "rand"] }
-rand = "0.8"
-chrono = { version = "0.4", features = ["serde"] }
-thiserror = "2"
-uuid = { version = "1", features = ["v4"] }
-dirs = "5"
-calamine = "0.18"
-printpdf = "0.12"
+[lib]
+name = "skulli_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
+
+[dependencies]
+skulli-core = { path = "../crates/skulli-core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+keyring = "3"

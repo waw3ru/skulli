@@ -1,48 +1,65 @@
-# --- Tauri & Rust ---
-# Compiled Rust binaries, debug artifacts, and build cache
-src-tauri/target/
+# Angular / compiled frontend output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/typings
+__screenshots__/
 
-# Auto-generated Tauri schemas (optional to ignore; regenerated on build/dev)
-src-tauri/gen/schemas/
-
-# Note: Keep src-tauri/Cargo.lock committed if you are building an application
-# (recommended by Cargo for reproducible app builds).
-
-# --- Node / Frontend ---
-node_modules/
-dist/
-dist-ssr/
-.output/
-.nuxt/
-.vite/
-*.local
-
-# --- Logs ---
-logs
+# Node
+/node_modules
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-bun.log*
 
-# --- Environment & Secrets ---
-# Never commit signing keys or local env variables
+# Rust / Cargo & Tauri (keep Cargo.lock committed for reproducible app builds)
+/target/
+src-tauri/target/
+src-tauri/gen/schemas/
+**/*.rs.bk
+*.pdb
+
+# SQLite, local runtime data, backups & branding
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backups/
+branding/
+tmp/
+
+# Secrets, local env & signing keys
 .env
-.env.*
-!.env.example
-*.key
-*.key.pub
+.env.local
+.env.*.local
 *.pem
+*.key
+*.p12
+*.pfx
 
-# --- OS & Editor ---
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/*
+
+# OS files
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/extensions.json
-.idea
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?

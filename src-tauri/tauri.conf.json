@@ -1,45 +1,57 @@
 {
-  "$schema": "https://tauri.app/schema/v2",
+  "$schema": "https://schema.tauri.app/config/2",
   "productName": "Skulli",
   "version": "0.1.0",
   "identifier": "com.skulli.app",
   "build": {
-    "frontendDist": "../web/dist/web/browser",
-    "devPath": "http://localhost:4200",
-    "devCmd": "ng serve",
-    "beforeDevCommand": "npm install",
-    "beforeBuildCommand": "npm install && npm run build"
+    "beforeDevCommand": "npm start",
+    "devUrl": "http://localhost:4200",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist/skulli/browser"
   },
   "app": {
     "windows": [
       {
-        "title": "Skulli - School Management",
+        "title": "Skulli — School Management",
         "width": 1366,
         "height": 768,
-        "resizable": true,
-        "fullscreen": false
+        "minWidth": 1280,
+        "minHeight": 720,
+        "resizable": true
       }
     ],
     "security": {
-      "csp": "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: http: https: ws: wss:;"
+      "csp": null
     }
   },
   "bundle": {
     "active": true,
-    "targets": "all",
-    "icon": "src-tauri/icons/icon.png",
-    "resources": [],
-    "externalBinary": [],
-    "copyright": "© Skulli",
+    "targets": ["nsis", "msi", "dmg", "app", "deb"],
+    "shortDescription": "Offline desktop School Management app",
+    "longDescription": "Skulli replaces Excel/VBA school management workbooks with an offline-first desktop application for attendance, gradebooks, report cards, fees, M-Pesa, communications, analytics, backups, and recurring jobs.",
+    "publisher": "Skulli",
     "category": "Education",
-    "shortDesc": "School Management desktop app",
-    "longDesc": "Replaces the Excel/VBA school management system. Offline-first, SQLite, Tauri + Angular."
-  },
-  "plugins": {
-    "log": {
-      "level": "debug",
-      "maxSize": 2097152,
-      "rotation": 3
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0", "libssl3"],
+        "section": "education",
+        "priority": "optional"
+      }
     }
   }
 }
